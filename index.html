@@ -99,7 +99,7 @@
   (document.head || document.documentElement).appendChild(css);
   if (lang !== 'en') return;
 
-  var D = {"أنظمة مونة":"Mooneh systems","الأمن الداخلي":"Internal security","البوابة":"Gate","التنبيهات":"Alerts","المتابعة والتقارير":"Monitoring and reports","تسجيل الخروج":"Sign out","تسجيل الدخول":"Sign in","جارٍ تسجيل الدخول":"Signing in","حركة المركبات":"Vehicle movement","حسابك":"Your account","داخل الموقع":"On site","ساعة":"h","ص":"AM","على الرمبات":"On ramps","لا توجد صلاحية":"No permission","م":"PM","حاول مرة ثانية":"Try again","سجّل دخول بحساب الشركة":"Sign in with the company account","آخر تحديث":"Last update","إذا عندك شاشة على نظام البوابة":"If you have a gate system screen","إشغال المستودعات والحركات اليومية":"Warehouse occupancy and daily movements","إعادة المحاولة":"Retry","اختار النظام اللي بدك تشتغل عليه":"Choose the system you want to work on","اطلب من مسؤول النظام يضيفك":"Ask the system admin to add you","افتحها من رابطها":"open it from its link","الأرقام بتتحدث كل":"Numbers refresh every","العروض":"Quotes","العقود":"Contracts","الموافقات":"Approvals","تأكد من الاتصال بالإنترنت وحدّث الصفحة":"Check your internet connection and refresh the page","تعذّر التحقق":"Verification failed","تعذّر التحميل":"Loading failed","تعذّر جلب الأرقام الآن":"Couldn't fetch the numbers now","جارٍ التحقق من الصلاحية":"Checking access","حسابك مش عضو بموقع":"Your account is not a member of the site","خطأ":"Error","دقائق":"minutes","صار خطأ":"An error occurred","صار خطأ بالاتصال":"A connection error occurred","صباح الخير":"Good morning","عروض الأسعار والعقود":"Quotes and contracts","غير متاح بعد":"Not available yet","فتح النظام":"Open system","قريباً":"Coming soon","كل نظام بيفتح حسب صلاحيتك فيه":"Each system opens according to your access in it","ما إله صلاحية على صفحة أنظمة مونة":"has no access to the Mooneh systems page","ما عندك صلاحية تشوف أرقام هالنظام":"You don't have access to this system's numbers","متأخرة بالتحديث":"Update overdue","محدّث":"Updated","محدّثة آخر":"Updated in last","مساء الخير":"Good evening","ملفات المستودعات":"Warehouse files","هذه الصفحة للإدارة فقط":"This page is for management only","وصلت اليوم":"Arrived today"};
+  var D = {"أنظمة مونة":"Mooneh systems","الأمن الداخلي":"Internal security","البوابة":"Gate","التنبيهات":"Alerts","المتابعة والتقارير":"Monitoring and reports","تسجيل الخروج":"Sign out","تسجيل الدخول":"Sign in","جارٍ تسجيل الدخول":"Signing in","حركة المركبات":"Vehicle movement","حسابك":"Your account","داخل الموقع":"On site","ساعة":"h","ص":"AM","على الرمبات":"On ramps","لا توجد صلاحية":"No permission","م":"PM","حاول مرة ثانية":"Try again","سجّل دخول بحساب الشركة":"Sign in with the company account","آخر تحديث":"Last update","إذا عندك شاشة على نظام البوابة":"If you have a gate system screen","إشغال المستودعات والحركات اليومية":"Warehouse occupancy and daily movements","إعادة المحاولة":"Retry","اختار النظام اللي بدك تشتغل عليه":"Choose the system you want to work on","اطلب من مسؤول النظام يضيفك":"Ask the system admin to add you","افتحها من رابطها":"open it from its link","الأرقام بتتحدث كل":"Numbers refresh every","العروض":"Quotes","العقود":"Contracts","الموافقات":"Approvals","تأكد من الاتصال بالإنترنت وحدّث الصفحة":"Check your internet connection and refresh the page","تعذّر التحقق":"Verification failed","تعذّر التحميل":"Loading failed","تعذّر جلب الأرقام الآن":"Couldn't fetch the numbers now","جارٍ التحقق من الصلاحية":"Checking access","حسابك مش عضو بموقع":"Your account is not a member of the site","خطأ":"Error","دقائق":"minutes","صار خطأ":"An error occurred","صار خطأ بالاتصال":"A connection error occurred","صباح الخير":"Good morning","عروض الأسعار والعقود":"Quotes and contracts","غير متاح بعد":"Not available yet","فتح النظام":"Open system","قريباً":"Coming soon","كل نظام بيفتح حسب صلاحيتك فيه":"Each system opens according to your access in it","ما إله صلاحية على صفحة أنظمة مونة":"has no access to the Mooneh systems page","ما عندك صلاحية تشوف أرقام هالنظام":"You don't have access to this system's numbers","متأخرة بالتحديث":"Update overdue","محدّث":"Updated","محدّثة آخر":"Updated in last","مساء الخير":"Good evening","ملفات المستودعات":"Warehouse files","هذه الصفحة للإدارة فقط":"This page is for management only","وصلت اليوم":"Arrived today","عقود سارية":"Active contracts","بتخلص خلال":"ending within","يوم":"days","عروض بانتظار الموافقة":"Quotes pending approval"};
   var SKIP = '.x-noskip';
   document.documentElement.lang = 'en';
   document.documentElement.dir = 'ltr';
@@ -189,6 +189,7 @@ s.onclick=done;setTimeout(done,1500)})();</script>
     host: 'moonehtrade1.sharepoint.com',
     gateSite: '/sites/MoonehGate',
     occSite: '/sites/MoonehOperation', occFolder: 'Occupancy',
+    conSite: '/sites/MoonehContracts',
     links: {
       gate: '/mooneh-gate/',
       occ: '/mooneh-occupancy/',
@@ -256,6 +257,18 @@ s.onclick=done;setTimeout(done,1500)})();</script>
     return { nums: [[files.length, 'ملفات المستودعات'], [files.length - stale, 'محدّثة آخر 24 ساعة'], [stale, 'متأخرة بالتحديث', stale > 0]], meta: last ? 'آخر تحديث ' + fmtT(last) : '' };
   }
 
+  async function conNums() {
+    const sid = await site(CFG.conSite);
+    const r = await Promise.all([all('/sites/' + sid + '/lists/CtContracts/items?$expand=fields($select=Status,End,Open)&$top=999'),
+      all('/sites/' + sid + '/lists/CtQuotes/items?$expand=fields($select=Status)&$top=999&$filter=' + encodeURIComponent("fields/Status eq 'pending'"))]);
+    const today = dayStart().getTime(), lim = today + 30 * 864e5;
+    const live = r[0].map(function (x) { return x.fields || {}; }).filter(function (f) {
+      return (f.Status === 'active' || f.Status === 'draft') && (f.Open === true || f.Open === 'true' || !f.End || new Date(f.End).getTime() >= today); });
+    const ending = live.filter(function (f) { return !(f.Open === true || f.Open === 'true') && f.End && new Date(f.End).getTime() <= lim; }).length;
+    const pend = r[1].length;
+    return [[live.length, 'عقود سارية'], [ending, 'بتخلص خلال 30 يوم', ending > 0], [pend, 'عروض بانتظار الموافقة', pend > 0]];
+  }
+
   function sk() { return [1, 2, 3].map(function () { return '<div><span class="sk"></span><span style="display:block">&nbsp;</span></div>'; }).join(''); }
   function fill(id, nums, meta) {
     $('#' + id + ' .nums').innerHTML = nums.map(function (n) { return '<div><b' + (n[2] ? ' class="warn"' : '') + '>' + n[0] + '</b><span>' + esc(n[1]) + '</span></div>'; }).join('');
@@ -276,13 +289,14 @@ s.onclick=done;setTimeout(done,1500)})();</script>
       '<a class="card" id="cOcc" href="' + esc(CFG.links.occ) + '"><div class="ct"><span class="ic">🏬</span><b>Mooneh Occupancy<small>إشغال المستودعات والحركات اليومية</small></b></div>' +
         '<div class="nums">' + sk() + '</div><div class="meta"></div><div class="go">فتح النظام ←</div></a>' +
       '<a class="card" id="cCon" href="' + esc(CFG.links.con) + '"><div class="ct"><span class="ic">📑</span><b>عروض الأسعار والعقود<small>العروض · الموافقات · العقود · التنبيهات</small></b></div>' +
-        '<div class="meta"></div><div class="go">فتح النظام ←</div></a>' +
+        '<div class="nums">' + sk() + '</div><div class="meta"></div><div class="go">فتح النظام ←</div></a>' +
       '</div><p class="foot">الأرقام بتتحدث كل 5 دقائق · كل نظام بيفتح حسب صلاحيتك فيه</p>';
     load();
   }
   function load() {
     gateNums().then(function (n) { fill('cGate', n); }).catch(function (e) { fail('cGate', e); });
     occNums().then(function (o) { fill('cOcc', o.nums, o.meta); }).catch(function (e) { fail('cOcc', e); });
+    conNums().then(function (n) { fill('cCon', n); }).catch(function (e) { fail('cCon', e); });
   }
 
   async function boot() {
