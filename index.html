@@ -183,7 +183,8 @@ s.onclick=done;setTimeout(done,1500)})();</script>
     occSite: '/sites/MoonehOperation', occFolder: 'Occupancy',
     links: {
       gate: '/mooneh-gate/',
-      occ: '/mooneh-occupancy/'
+      occ: '/mooneh-occupancy/',
+      con: '/mooneh-contracts/'
     }
   };
   const SCOPES = ['User.Read', 'Sites.Read.All', 'Files.Read.All'];
@@ -266,8 +267,8 @@ s.onclick=done;setTimeout(done,1500)})();</script>
         '<div class="nums">' + sk() + '</div><div class="meta"></div><div class="go">فتح النظام ←</div></a>' +
       '<a class="card" id="cOcc" href="' + esc(CFG.links.occ) + '"><div class="ct"><span class="ic">🏬</span><b>Mooneh Occupancy<small>إشغال المستودعات والحركات اليومية</small></b></div>' +
         '<div class="nums">' + sk() + '</div><div class="meta"></div><div class="go">فتح النظام ←</div></a>' +
-      '<div class="card soon"><div class="ct"><span class="ic" style="background:rgba(255,255,255,.08)">📑</span><b style="color:#c5d7e2">عروض الأسعار والعقود<small>العروض · الموافقات · العقود · التنبيهات</small></b></div>' +
-        '<div class="soonb">قريباً · 2027</div><div class="meta"></div><div class="go off">غير متاح بعد</div></div>' +
+      '<a class="card" id="cCon" href="' + esc(CFG.links.con) + '"><div class="ct"><span class="ic">📑</span><b>عروض الأسعار والعقود<small>العروض · الموافقات · العقود · التنبيهات</small></b></div>' +
+        '<div class="meta"></div><div class="go">فتح النظام ←</div></a>' +
       '</div><p class="foot">الأرقام بتتحدث كل 5 دقائق · كل نظام بيفتح حسب صلاحيتك فيه</p>';
     load();
   }
